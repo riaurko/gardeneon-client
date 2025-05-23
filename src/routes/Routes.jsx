@@ -6,6 +6,7 @@ import SignUpPage from "../pages/SignUpPage";
 import ShareTipPage from "../pages/ShareTipPage";
 import BrowseTipsPage from "../pages/BrowseTipsPage";
 import TipDetailsPage from "../pages/TipDetailsPage";
+import ExploreGardenersPage from "../pages/ExploreGardenersPage";
 
 const router = createBrowserRouter([
 	{
@@ -25,6 +26,10 @@ const router = createBrowserRouter([
 				Component: SignUpPage,
 			},
 			{
+				path: "/gardeners",
+				Component: ExploreGardenersPage,
+			},
+			{
 				path: "/share-tip",
 				Component: ShareTipPage,
 			},
@@ -38,6 +43,7 @@ const router = createBrowserRouter([
 				Component: TipDetailsPage,
 				loader: () => fetch("http://localhost:5100/tips"),
 			},
+		
 		],
 	},
 ]);
