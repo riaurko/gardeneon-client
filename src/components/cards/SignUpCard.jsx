@@ -1,10 +1,10 @@
 import { UserPlusIcon } from "lucide-react";
 import { useContext } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import AuthContext from "../../contexts/AuthContext";
 import { useForm } from "react-hook-form";
 import { updateProfile } from "firebase/auth";
-import { auth } from "../../../config/firebase.config";
+import { auth } from "../../../firebase.config";
 import { toast, Zoom } from "react-toastify";
 
 const SignUpCard = () => {
@@ -12,9 +12,9 @@ const SignUpCard = () => {
 		register,
 		handleSubmit,
 		formState: { errors },
-		reset,
 	} = useForm();
 	const { signUp, googleLogin } = useContext(AuthContext);
+	const navigate = useNavigate();
 	const onSubmit = (data) => {
 		signUp({ email: data.email, password: data.password })
 			.then(() => {
@@ -35,7 +35,7 @@ const SignUpCard = () => {
 							pauseOnFocusLoss: false,
 							transition: Zoom,
 						});
-						reset();
+						navigate("/login");
 					})
 					.catch((error) => {
 						console.log(error);
@@ -59,7 +59,7 @@ const SignUpCard = () => {
 					pauseOnFocusLoss: false,
 					transition: Zoom,
 				});
-				reset();
+				navigate("/");
 			})
 			.catch((error) => {
 				toast.error(error.message, {

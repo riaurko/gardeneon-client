@@ -160,7 +160,7 @@ const Navbar = () => {
 						onClick={() => setShowLogoutBtn(!showLogoutBtn)}
 					/>
 					<p
-						className={`px-3 py-1 bg-primary rounded-md font-semibold text-light ${
+						className={`px-3 py-1 w-40 bg-primary rounded-md font-semibold text-light ${
 							showUsername ? "absolute top-13 -left-5" : "hidden"
 						} z-10`}
 					>

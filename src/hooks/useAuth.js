@@ -6,7 +6,7 @@ import {
 	signInWithPopup,
 	signOut,
 } from "firebase/auth";
-import { auth } from "../../config/firebase.config";
+import { auth } from "../../firebase.config";
 import { useEffect, useState } from "react";
 
 const useAuth = () => {

@@ -5,8 +5,8 @@ import HomePage from "../pages/HomePage";
 import SignUpPage from "../pages/SignUpPage";
 import ShareTipPage from "../pages/ShareTipPage";
 import BrowseTipsPage from "../pages/BrowseTipsPage";
-import TipDetails from "../pages/TipDetails";
-import ExploreGardeners from "../pages/ExploreGardeners";
+import TipDetailsPage from "../pages/TipDetailsPage";
+import ExploreGardenersPage from "../pages/ExploreGardenerspage";
 import UpdateTip from "../pages/UpdateTip";
 import PrivateRoute from "./PrivateRoute";
 
@@ -29,7 +29,7 @@ const router = createBrowserRouter([
 			},
 			{
 				path: "/gardeners",
-				Component: ExploreGardeners,
+				Component: ExploreGardenersPage,
 			},
 			{
 				path: "/tips",
@@ -48,7 +48,7 @@ const router = createBrowserRouter([
 				path: "/tip/details/:id",
 				element: (
 					<PrivateRoute>
-						<TipDetails></TipDetails>
+						<TipDetailsPage></TipDetailsPage>
 					</PrivateRoute>
 				),
 				loader: () => fetch(`https://a10-gardeneon-server.vercel.app/tips`),

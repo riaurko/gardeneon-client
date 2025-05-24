@@ -16,7 +16,7 @@ const TipRow = ({ data }) => {
 			confirmButtonText: "Yes, Delete",
 		}).then((result) => {
 			if (result.isConfirmed) {
-				fetch(`http://localhost:5100/tips/delete/${id}`, {
+				fetch(`https://a10-gardeneon-server.vercel.app/tips/delete/${id}`, {
 					method: "DELETE",
 				})
 					.then((res) => res.json())

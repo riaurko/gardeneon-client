@@ -13,7 +13,7 @@ const UpdateTipCard = () => {
 		const formData = new FormData(form);
 		const updatedTip = Object.fromEntries(formData.entries());
 		// Update tip in database
-		fetch(`http://localhost:5100/tips/update/${_id}`, {
+		fetch(`https://a10-gardeneon-server.vercel.app/tips/update/${_id}`, {
 			method: "PUT",
 			headers: {
 				"content-type": "application/json",

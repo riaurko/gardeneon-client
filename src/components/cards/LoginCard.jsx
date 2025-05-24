@@ -1,7 +1,7 @@
 import { LogInIcon } from "lucide-react";
 import { useContext } from "react";
 import { useForm } from "react-hook-form";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import AuthContext from "../../contexts/AuthContext";
 import { toast, Zoom } from "react-toastify";
 
@@ -10,9 +10,9 @@ const LoginCard = () => {
 		register,
 		handleSubmit,
 		formState: { errors },
-		reset,
 	} = useForm();
 	const { googleLogin, passwordLogin } = useContext(AuthContext);
+	const navigate = useNavigate();
 	const onSubmit = (data) => {
 		passwordLogin(data)
 			.then(() => {
@@ -27,7 +27,7 @@ const LoginCard = () => {
 					pauseOnFocusLoss: false,
 					transition: Zoom,
 				});
-				reset();
+				navigate("/");
 			})
 			.catch((error) => {
 				toast.error(error.message, {
@@ -57,7 +57,7 @@ const LoginCard = () => {
 					pauseOnFocusLoss: false,
 					transition: Zoom,
 				});
-				reset();
+				navigate("/");
 			})
 			.catch((error) => {
 				toast.error(error.message, {
