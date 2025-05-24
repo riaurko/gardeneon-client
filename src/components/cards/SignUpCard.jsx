@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import AuthContext from "../../contexts/AuthContext";
 import { useForm } from "react-hook-form";
 import { updateProfile } from "firebase/auth";
-import { auth } from "../../../firebase.config";
+import { auth } from "../../../config/firebase.config";
 import { toast, Zoom } from "react-toastify";
 
 const SignUpCard = () => {
@@ -51,7 +51,7 @@ const SignUpCard = () => {
 				toast.success("Logged in successfully. Welcome back to the community!", {
 					theme: "light",
 					position: "top-left",
-					autoClose: 4000,
+					autoClose: 2500,
 					closeOnClick: true,
 					hideProgressBar: false,
 					draggable: true,
