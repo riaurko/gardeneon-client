@@ -7,6 +7,7 @@ import ShareTipPage from "../pages/ShareTipPage";
 import BrowseTipsPage from "../pages/BrowseTipsPage";
 import TipDetailsPage from "../pages/TipDetailsPage";
 import ExploreGardenersPage from "../pages/ExploreGardenersPage";
+import UpdateTip from "../pages/UpdateTip";
 
 const router = createBrowserRouter([
 	{
@@ -43,7 +44,11 @@ const router = createBrowserRouter([
 				Component: TipDetailsPage,
 				loader: () => fetch("https://a10-gardeneon-server.vercel.app/tips"),
 			},
-		
+			{
+				path: "/tip/update/:id",
+				Component: UpdateTip,
+				loader: () => fetch(`https://a10-gardeneon-server.vercel.app/tips`),
+			},
 		],
 	},
 ]);

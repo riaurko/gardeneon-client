@@ -4,7 +4,7 @@ import { Link } from "react-router";
 import AuthContext from "../../contexts/AuthContext";
 import { useForm } from "react-hook-form";
 import { updateProfile } from "firebase/auth";
-import { auth } from "../../../config/firebase.config";
+import { auth } from "../../../firebase.config";
 import { toast, Zoom } from "react-toastify";
 
 const SignUpCard = () => {
