@@ -2,6 +2,7 @@ import { NavLink } from "react-router";
 import Logo from "../assets/logo.png";
 import { useState } from "react";
 import useAuth from "../hooks/useAuth";
+import ToggleTheme from "../components/ToggleTheme";
 
 const Navbar = () => {
 	const [showMenu, setShowMenu] = useState(false);
@@ -159,6 +160,7 @@ const Navbar = () => {
 						onMouseOut={() => setShowUsername(false)}
 						onClick={() => setShowLogoutBtn(!showLogoutBtn)}
 					/>
+					<ToggleTheme />
 					<p
 						className={`px-3 py-1 w-40 bg-primary rounded-md font-semibold text-light ${
 							showUsername ? "absolute top-13 -left-5" : "hidden"
@@ -194,6 +196,7 @@ const Navbar = () => {
 							Sign Up
 						</button>
 					</NavLink>
+					<ToggleTheme />
 				</div>
 			)}
 		</nav>
