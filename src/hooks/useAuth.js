@@ -6,7 +6,7 @@ import {
 	signInWithPopup,
 	signOut,
 } from "firebase/auth";
-import { auth } from "../../firebase.config";
+import { auth } from "../../config/firebase.config";
 import { useEffect, useState } from "react";
 
 const useAuth = () => {
@@ -49,6 +49,9 @@ const useAuth = () => {
 			getUserProfile(currentUser);
 			setLoading(false);
 		});
+		return () => {
+			unsubscribe();
+		};
 	}, []);
 	return { googleLogin, passwordLogin, signUp, user, loading, logout };
 };

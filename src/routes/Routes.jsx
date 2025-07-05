@@ -5,10 +5,11 @@ import HomePage from "../pages/HomePage";
 import SignUpPage from "../pages/SignUpPage";
 import ShareTipPage from "../pages/ShareTipPage";
 import BrowseTipsPage from "../pages/BrowseTipsPage";
-import TipDetailsPage from "../pages/TipDetailsPage";
-import ExploreGardenersPage from "../pages/ExploreGardenerspage";
+import TipDetails from "../pages/TipDetails";
+import ExploreGardeners from "../pages/ExploreGardeners";
 import UpdateTip from "../pages/UpdateTip";
 import PrivateRoute from "./PrivateRoute";
+import MyTipsPage from "../pages/MyTipsPage";
 
 const router = createBrowserRouter([
 	{
@@ -29,12 +30,19 @@ const router = createBrowserRouter([
 			},
 			{
 				path: "/gardeners",
-				Component: ExploreGardenersPage,
+				Component: ExploreGardeners,
 			},
 			{
 				path: "/tips",
 				Component: BrowseTipsPage,
-				loader: () => fetch("https://a10-gardeneon-server.vercel.app/tips"),
+			},
+			{
+				path: "/tips/mine",
+				element: (
+					<PrivateRoute>
+						<MyTipsPage></MyTipsPage>
+					</PrivateRoute>
+				),
 			},
 			{
 				path: "/tip/create",
@@ -48,10 +56,10 @@ const router = createBrowserRouter([
 				path: "/tip/details/:id",
 				element: (
 					<PrivateRoute>
-						<TipDetailsPage></TipDetailsPage>
+						<TipDetails></TipDetails>
 					</PrivateRoute>
 				),
-				loader: () => fetch(`https://a10-gardeneon-server.vercel.app/tips`),
+				loader: () => fetch(`http://localhost:5100/tips`),
 			},
 			{
 				path: "/tip/update/:id",
@@ -60,7 +68,7 @@ const router = createBrowserRouter([
 						<UpdateTip></UpdateTip>
 					</PrivateRoute>
 				),
-				loader: () => fetch(`https://a10-gardeneon-server.vercel.app/tips`),
+				loader: () => fetch(`http://localhost:5100/tips`),
 			},
 		],
 	},

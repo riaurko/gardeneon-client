@@ -1,10 +1,10 @@
 import { UserPlusIcon } from "lucide-react";
 import { useContext } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import AuthContext from "../../contexts/AuthContext";
 import { useForm } from "react-hook-form";
 import { updateProfile } from "firebase/auth";
-import { auth } from "../../../firebase.config";
+import { auth } from "../../../config/firebase.config";
 import { toast, Zoom } from "react-toastify";
 
 const SignUpCard = () => {
@@ -12,9 +12,9 @@ const SignUpCard = () => {
 		register,
 		handleSubmit,
 		formState: { errors },
+		reset,
 	} = useForm();
 	const { signUp, googleLogin } = useContext(AuthContext);
-	const navigate = useNavigate();
 	const onSubmit = (data) => {
 		signUp({ email: data.email, password: data.password })
 			.then(() => {
@@ -35,7 +35,7 @@ const SignUpCard = () => {
 							pauseOnFocusLoss: false,
 							transition: Zoom,
 						});
-						navigate("/login");
+						reset();
 					})
 					.catch((error) => {
 						console.log(error);
@@ -59,7 +59,7 @@ const SignUpCard = () => {
 					pauseOnFocusLoss: false,
 					transition: Zoom,
 				});
-				navigate("/");
+				reset();
 			})
 			.catch((error) => {
 				toast.error(error.message, {
@@ -106,7 +106,7 @@ const SignUpCard = () => {
 					<span className="font-medium">Name</span>
 					<input
 						type="text"
-						className="p-2 bg-stone-50 border border-dark/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
+						className="p-2 bg-stone-50 dark:bg-stone-800 border border-dark/20 dark:border-light/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
 						placeholder="Your Full Name"
 						{...register("name", {
 							required: "Full Name is required",
@@ -117,7 +117,7 @@ const SignUpCard = () => {
 					<span className="font-medium">Picture</span>
 					<input
 						type="url"
-						className="p-2 bg-stone-50 border border-dark/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
+						className="p-2 bg-stone-50 dark:bg-stone-800 border border-dark/20 dark:border-light/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
 						placeholder="Profile Picture URL"
 						{...register("photoURL", {
 							required: "Profile Picture is required",
@@ -128,7 +128,7 @@ const SignUpCard = () => {
 					<span className="font-medium">Email</span>
 					<input
 						type="email"
-						className="p-2 bg-stone-50 border border-dark/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
+						className="p-2 bg-stone-50 dark:bg-stone-800 border border-dark/20 dark:border-light/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
 						placeholder="Email Address"
 						{...register("email", {
 							required: "Email is required",
@@ -139,7 +139,7 @@ const SignUpCard = () => {
 					<span className="font-medium">Password</span>
 					<input
 						type="password"
-						className="p-2 bg-stone-50 border border-dark/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
+						className="p-2 bg-stone-50 dark:bg-stone-800 border border-dark/20 dark:border-light/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
 						placeholder="Strong Password"
 						{...register("password", {
 							required: "Password is required",
@@ -169,14 +169,14 @@ const SignUpCard = () => {
 				</div>
 			</form>
 			<div className="relative mb-8">
-				<hr className="text-stone-300" />
-				<span className="absolute -top-3 left-1/2 -translate-x-1/2 font-semibold px-2 bg-light text-stone-500">
+				<hr className="text-stone-300 dark:text-stone-600" />
+				<span className="absolute -top-3 left-1/2 -translate-x-1/2 font-semibold px-2 bg-light dark:bg-dark text-stone-500">
 					OR
 				</span>
 			</div>
 			<button
 				type="button"
-				className="w-full py-2 flex items-center justify-center gap-x-3 border border-primary/75 text-stone-700 hover:bg-primary/10 text-lg font-medium rounded-full transition-colors duration-100 cursor-pointer"
+				className="w-full py-2 flex items-center justify-center gap-x-3 border border-primary/75 text-stone-700 dark:text-stone-300 hover:bg-primary/10 text-lg font-medium rounded-full transition-colors duration-100 cursor-pointer"
 				onClick={handleGoogleLogin}
 			>
 				<img
@@ -186,7 +186,7 @@ const SignUpCard = () => {
 				/>
 				Login with Google
 			</button>
-			<p className="text-center text-slate-600 font-semibold mt-6">
+			<p className="text-center text-stone-600 dark:text-stone-400 font-semibold mt-6">
 				Returning to the garden?{" "}
 				<Link
 					to="/login"

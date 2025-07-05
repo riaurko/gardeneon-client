@@ -1,14 +1,15 @@
+import { ThumbsUpIcon } from "lucide-react";
 import { Link } from "react-router";
 
 const TopTipCard = ({ data }) => {
-	const { _id, image_url, title, category, difficulty, description } = data;
+	const { _id, image_url, title, category, difficulty, description, likes } = data;
 	return (
-		<div className="border border-dark/10 bg-stone-50 rounded-3xl px-6 py-8 hover:shadow-lg hover:shadow-dark/10 transition-shadow duration-200 text-lg space-y-6">
+		<div className="border border-dark/10 dark:border-light/10 bg-stone-50 dark:bg-stone-800 rounded-3xl px-6 py-8 hover:shadow-lg hover:shadow-dark/10 transition-shadow duration-200 text-lg space-y-6">
 			<div className="space-y-4">
 				<img
 					src={image_url}
 					alt="Thumbnail Image"
-					className="w-full md:w-80 h-60 mx-auto object-cover object-center rounded-xl"
+					className="w-full md:w-96 h-60 md:h-76 mx-auto object-cover object-center rounded-xl"
 				/>
 				<h4
 					title="Title"
@@ -22,14 +23,18 @@ const TopTipCard = ({ data }) => {
 				<p title="Difficulty">{difficulty}</p>
 			</div>
 			<p title="Description">
-				{description.slice(0, 50)}
+				{description.slice(0, 70)}
 				<span title="Read More">...</span>
+			</p>
+			<p className="w-fit px-3 py-1 flex items-center gap-x-2 bg-primary text-light text-xl font-medium rounded-full cursor-default">
+				<ThumbsUpIcon size={22} />
+				{likes}
 			</p>
 			<div className="text-center">
 				<Link to={`/tip/details/${_id}`}>
 					<button
 						type="button"
-						className="w-40 py-3 bg-primary text-light hover:bg-primary/90 text-xl font-bold rounded-xl cursor-pointer"
+						className="w-40 py-2 bg-primary text-light hover:bg-primary/90 text-xl font-bold rounded-lg cursor-pointer"
 					>
 						View More
 					</button>

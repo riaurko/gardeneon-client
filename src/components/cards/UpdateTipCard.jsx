@@ -1,4 +1,5 @@
-import { useLoaderData, useParams } from "react-router";
+import { useState } from "react";
+import { useLoaderData, useNavigate, useParams } from "react-router";
 import { toast, Zoom } from "react-toastify";
 
 const UpdateTipCard = () => {
@@ -7,13 +8,14 @@ const UpdateTipCard = () => {
 	const tip = tipsData.find((tipData) => tipData._id === tipId);
 	const { _id, title, plant_type, difficulty, description, category, image_url, visibility } =
 		tip;
+	const navigate = useNavigate();
 	const handleUpdate = (event) => {
 		event.preventDefault();
 		const form = event.target;
 		const formData = new FormData(form);
 		const updatedTip = Object.fromEntries(formData.entries());
 		// Update tip in database
-		fetch(`https://a10-gardeneon-server.vercel.app/tips/update/${_id}`, {
+		fetch(`http://localhost:5100/tips/update/${_id}`, {
 			method: "PUT",
 			headers: {
 				"content-type": "application/json",
@@ -22,7 +24,7 @@ const UpdateTipCard = () => {
 		})
 			.then((res) => res.json())
 			.then((data) => {
-				if (data.acknowledged)
+				if (data.acknowledged) {
 					toast.success("Tip updated successfully", {
 						theme: "light",
 						position: "top-left",
@@ -34,6 +36,8 @@ const UpdateTipCard = () => {
 						pauseOnFocusLoss: false,
 						transition: Zoom,
 					});
+					navigate("/tips/mine");
+				}
 			});
 	};
 	return (
@@ -51,7 +55,7 @@ const UpdateTipCard = () => {
 						type="text"
 						name="title"
 						defaultValue={title}
-						className="p-2 bg-stone-50 border border-dark/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
+						className="p-2 bg-stone-50 dark:bg-stone-800 border border-dark/20 dark:border-light/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
 					/>
 				</label>
 				<label className="flex flex-col gap-y-1 text-lg">
@@ -60,14 +64,14 @@ const UpdateTipCard = () => {
 						type="text"
 						name="plant_type"
 						defaultValue={plant_type}
-						className="p-2 bg-stone-50 border border-dark/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
+						className="p-2 bg-stone-50 dark:bg-stone-800 border border-dark/20 dark:border-light/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
 					/>
 				</label>
 				<label className="flex flex-col gap-y-1 text-lg">
 					<span className="font-medium">Difficulty</span>
 					<select
 						name="difficulty"
-						className="max-w-3xs bg-stone-50 border border-dark/20 rounded-md p-1"
+						className="max-w-3xs bg-stone-50 dark:bg-stone-800 border border-dark/20 dark:border-light/20 rounded-md p-1"
 						defaultValue={difficulty}
 					>
 						<option value="Easy">Easy</option>
@@ -81,14 +85,14 @@ const UpdateTipCard = () => {
 						rows="5"
 						name="description"
 						defaultValue={description}
-						className="p-2 bg-stone-50 border border-dark/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
+						className="p-2 bg-stone-50 dark:bg-stone-800 border border-dark/20 dark:border-light/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
 					/>
 				</label>
 				<label className="flex flex-col gap-y-1 text-lg">
 					<span className="font-medium">Category</span>
 					<select
 						name="category"
-						className="max-w-3xs bg-stone-50 border border-dark/20 rounded-md p-1"
+						className="max-w-3xs bg-stone-50 dark:bg-stone-800 border border-dark/20 dark:border-light/20 rounded-md p-1"
 						defaultValue={category}
 					>
 						<option value="None">None</option>
@@ -113,7 +117,7 @@ const UpdateTipCard = () => {
 						type="url"
 						name="image_url"
 						defaultValue={image_url}
-						className="p-2 bg-stone-50 border border-dark/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
+						className="p-2 bg-stone-50 dark:bg-stone-800 border border-dark/20 dark:border-light/20 rounded-lg focus:outline-none focus:border-primary caret-primary"
 					/>
 				</label>
 				<label className="flex flex-col gap-y-1 text-lg">
@@ -121,7 +125,7 @@ const UpdateTipCard = () => {
 					<select
 						name="visibility"
 						defaultValue={visibility}
-						className="max-w-3xs bg-stone-50 border border-dark/20 rounded-md p-1"
+						className="max-w-3xs bg-stone-50 dark:bg-stone-800 border border-dark/20 dark:border-light/20 rounded-md p-1"
 					>
 						<option selected>Public</option>
 						<option>Hidden</option>

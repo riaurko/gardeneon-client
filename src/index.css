@@ -1,9 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..900;1,200..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap");
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
 	--font-mulish: "Mulish", Tahoma, Helvetica, sans-serif;
 	--color-light: #fafffc;
-	--color-dark: #181b18;
+	--color-dark: #181918;
 	--color-primary: #60a000;
 }
